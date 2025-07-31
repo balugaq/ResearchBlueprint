@@ -15,10 +15,18 @@ import java.io.Reader;
 
 public class ConfigManager {
     private final @NotNull JavaPlugin plugin;
+    private static ConfigManager instance; // 单例实例
 
     public ConfigManager(@NotNull JavaPlugin plugin) {
         this.plugin = plugin;
         setupDefaultConfig();
+    }
+
+    public static ConfigManager instance(JavaPlugin plugin) {
+        if (instance == null) {
+            instance = new ConfigManager(plugin);
+        }
+        return instance;
     }
 
     private void setupDefaultConfig() {
@@ -56,6 +64,10 @@ public class ConfigManager {
         } else if (currentValue == null) {
             existingConfig.set(key, newValue);
         }
+    }
+
+    public int getRBLevels() {
+        return plugin.getConfig().getInt("UNREACHABLE-LEVELS", 9999999);
     }
 
     public boolean isDebug() {

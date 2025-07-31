@@ -1,3 +1,4 @@
+UNREACHABLE-LEVELS: 9999999
 researches:
   class1:
     identifier: class1
