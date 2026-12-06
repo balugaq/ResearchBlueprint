@@ -1,5 +1,6 @@
 package com.balugaq.rb.implementation.slimefun;
 
+import com.balugaq.rb.implementation.ConfigManager;
 import com.balugaq.rb.implementation.Debug;
 import com.balugaq.rb.implementation.Keys;
 import com.balugaq.rb.implementation.ResearchBlueprintPlugin;
@@ -31,11 +32,14 @@ import java.util.Set;
 
 public class CustomResearchBlueprintApplier implements Listener {
     static final int BASE_HASH = 5017;
-    static final int UNREACHABLE_LEVELS = 99999999;
     static Map<Scope, Map<ScopeType, RegexDefineApplier>> regexDefineAppliers = new EnumMap<>(Scope.class);
     static Map<Scope, ItemDefineApplier> itemDefineAppliers = new EnumMap<>(Scope.class);
     static Map<String /* Player name */, ResearchConfiguration> bypassPlayers = new HashMap<>();
     static Map<String /* ResearchConfiguration Identifier */, Set<Research>> researches = new HashMap<>();
+
+    public static int getRBLevels() {
+        return ConfigManager.instance(ResearchBlueprintPlugin.getInstance()).getRBLevels();
+    }
 
     //<editor-fold defaultstate="collapsed" desc="Initialization">
     static {
@@ -200,7 +204,7 @@ public class CustomResearchBlueprintApplier implements Listener {
                     Keys.newKey(configuration.getIdentifier().toLowerCase()),
                     getResearchId(configuration.getIdentifier()),
                     getResearchMessage(configuration, applyTo),
-                    UNREACHABLE_LEVELS
+                    getRBLevels()
             );
 
             r.addItems(applyTo.toArray(new SlimefunItem[0]));
@@ -220,7 +224,7 @@ public class CustomResearchBlueprintApplier implements Listener {
                         Keys.newKey(configuration.getIdentifier().toLowerCase() + "_" + rid),
                         rid,
                         getResearchMessageSingleton(configuration, item),
-                        UNREACHABLE_LEVELS
+                        getRBLevels()
                 );
 
                 r.addItems(item);
@@ -246,7 +250,6 @@ public class CustomResearchBlueprintApplier implements Listener {
     }
 
     public static String getResearchMessage(ResearchConfiguration configuration, Set<SlimefunItem> applyTo) {
-        // no idea yet.
         return ItemUtils.getItemName(configuration.getItem());
     }
 
@@ -259,7 +262,6 @@ public class CustomResearchBlueprintApplier implements Listener {
         for (char c : identifier.toCharArray()) {
             stableHash = (stableHash * 31 + c) % Integer.MAX_VALUE;
         }
-
         return Math.abs(stableHash);
     }
 
