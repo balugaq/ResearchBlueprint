@@ -14,7 +14,7 @@ lombok = "1.18.48"
 # 原 pom：com.google.code.findbugs:annotations:3.0.1u2（保留）
 findbugs-annotations = "3.0.1u2"
 # 原 pom：org.jetbrains:annotations:24.1.0（保留）
-jetbrains-annotations = "24.1.0"
+jetbrains-annotations = "26.1.0"
 
 shadow = "9.6.1"
 run-paper = "3.1.0"
